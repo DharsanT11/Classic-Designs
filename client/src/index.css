@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Editorial Today';
+  src: url('/fonts/editorial-today/EditorialToday-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Editorial Today';
+  src: url('/fonts/editorial-today/EditorialToday-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Editorial Today';
+  src: url('/fonts/editorial-today/EditorialToday-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #9C958A;
+    color: #FAF9F6;
+  }
+
+  /* Elegant scrollbar — transparent track so it blends with any section behind it */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 149, 138, 0.45) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-taupe/40 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-taupe/60;
+  }
+}
+
+@layer components {
+  /* Minimalist button */
+  .btn-editorial {
+    @apply relative inline-flex items-center gap-4 font-body text-label uppercase text-brand-charcoal overflow-hidden py-2;
+  }
+  
+  .btn-editorial::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-brand-charcoal transform origin-right transition-transform duration-500 ease-expo scale-x-100;
+  }
+
+  .btn-editorial:hover::after {
+    @apply origin-left scale-x-0;
+  }
+
+  /* Light version for dark backgrounds */
+  .btn-editorial-light {
+    @apply btn-editorial text-brand-ivory;
+  }
+  
+  .btn-editorial-light::after {
+    @apply bg-brand-ivory;
+  }
+
+  /* Subtle image reveal effect — soft rounded corners on every framed image */
+  .image-reveal {
+    @apply overflow-hidden relative rounded-2xl;
+  }
+  
+  .image-reveal img {
+    @apply transition-transform duration-[1.5s] ease-out scale-105;
+  }
+  
+  .image-reveal:hover img {
+    @apply scale-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
